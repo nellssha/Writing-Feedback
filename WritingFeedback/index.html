@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✍️ Writing Feedback Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✍️ Writing Feedback Tool</h1>
+            <div class="current-stats">
+                <span id="wordCount">0</span> words | 
+                <span id="charCount">0</span> chars | 
+                <span id="readingTime">0</span> min read
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="editor-section">
+                <div class="editor-header">
+                    <select id="writingMode">
+                        <option value="general">General Writing</option>
+                        <option value="academic">Academic</option>
+                        <option value="professional">Professional</option>
+                        <option value="creative">Creative</option>
+                    </select>
+                    <div class="limits">
+                        Max: <span id="maxWords">500</span> words
+                    </div>
+                </div>
+                <textarea id="writingEditor" placeholder="Start writing here... Get instant feedback as you type!" maxlength="5000"></textarea>
+            </div>
+
+            <div class="feedback-panel">
+                <div class="feedback-section readability">
+                    <h3>📊 Readability</h3>
+                    <div class="score-bar">
+                        <div id="readabilityScore" class="score">0</div>
+                        <div class="score-label">Flesch Score</div>
+                    </div>
+                    <div id="readabilityFeedback"></div>
+                </div>
+
+                <div class="feedback-section sentiment">
+                    <h3>😊 Sentiment</h3>
+                    <div class="sentiment-bars">
+                        <div class="sentiment-bar positive">
+                            <span class="label">Positive</span>
+                            <div class="fill" id="positiveSentiment"></div>
+                        </div>
+                        <div class="sentiment-bar neutral">
+                            <span class="label">Neutral</span>
+                            <div class="fill" id="neutralSentiment"></div>
+                        </div>
+                        <div class="sentiment-bar negative">
+                            <span class="label">Negative</span>
+                            <div class="fill" id="negativeSentiment"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feedback-section warnings">
+                    <h3>⚠️ Issues Found</h3>
+                    <div id="warningsList">Keep writing to see real-time feedback!</div>
+                </div>
+
+                <div class="feedback-section suggestions">
+                    <h3>💡 Quick Tips</h3>
+                    <div id="suggestionsList">
+                        <div class="tip">Start with a clear main idea</div>
+                        <div class="tip">Vary sentence length for better flow</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
